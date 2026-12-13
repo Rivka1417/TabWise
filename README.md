@@ -150,8 +150,9 @@ Ask in plain language:
 
 Command line options:
 ```bash
-python -m mcp_server.server                  # stdio (default)
-python -m mcp_server.server --http --port 9000   # HTTP, local use only
+python -m mcp_server.server                      # stdio (default)
+python -m mcp_server.server --http               # HTTP on port 8000, local use only
+python -m mcp_server.server --http --port 9000   # HTTP on a custom port
 ```
 
 ## Tools
