@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tabwise"
+version = "0.4.0"
+description = "MCP server and browser extension for managing tabs through chat"
+requires-python = ">=3.10"
+dependencies = [
+    "websockets>=14",
+    "mcp>=2,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+
+[project.scripts]
+tabwise = "mcp_server.server:run"
+
+[tool.setuptools.packages.find]
+include = ["mcp_server*"]
