@@ -41,7 +41,7 @@ AI client  <-- MCP (stdio / HTTP) -->  Python server
 | Layer | Responsibility |
 |---|---|
 | `server.py` | Defines the MCP tools and validates input |
-| `bridge.py` | Authenticates the extension and matches requests to responses |
+| `bridge.py` | Authenticates the extension, matches requests to responses and relays requests of other TabWise servers |
 | `errors.py` | Error hierarchy shared by the bridge and the server |
 | `background.js` | Wires the services and maps actions to them |
 | `services/` | Browser logic, one area per file |
@@ -206,6 +206,7 @@ The same tests run on every push through GitHub Actions.
 
 ## Security and Privacy
 - The bridge listens on localhost only and requires a browser extension origin and a pairing code.
+- Several servers can run at once: the first owns the port and relays for the others, which must send the same pairing code. Web pages are rejected.
 - Never commit `extension/config.js`.
 - Tab titles and URLs are sent to the AI assistant you use.
 - Private (incognito) tabs are excluded.
@@ -216,7 +217,7 @@ The same tests run on every push through GitHub Actions.
 |---|---|
 | "The browser extension did not respond" | Check that the extension is enabled, then reload it |
 | `ModuleNotFoundError: mcp_server` | Run `pip install -e .` with the same Python that the client uses |
-| Server fails to start | Close other instances; only one can use port 8765 |
+| "The bridge port is used by another program or an older TabWise server" | Fully restart the AI client. If it continues, close the program that uses port 8765 |
 | Extension fails to load | Run the server once to create `config.js` |
 | Changes not applied | Reload the extension and restart the AI client |
 

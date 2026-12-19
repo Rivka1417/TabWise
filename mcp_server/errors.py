@@ -21,5 +21,18 @@ class ExtensionDisconnectedError(TabWiseError, ConnectionError):
         super().__init__(message)
 
 
+class BridgeUnavailableError(TabWiseError, ConnectionError):
+    """Another process holds the bridge port and cannot relay requests."""
+
+    def __init__(
+        self,
+        message: str = (
+            "The bridge port is used by another program or an older TabWise server. "
+            "Fully restart the AI client and try again."
+        ),
+    ) -> None:
+        super().__init__(message)
+
+
 class ExtensionActionError(TabWiseError, RuntimeError):
     """The extension received the request but the action failed."""
